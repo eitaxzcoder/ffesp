@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest          ← **esta linha deve ser esta**
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -20,4 +20,4 @@ jobs:
         with:
           name: ffesp-dylib
           path: ffesp/ffesp.dylib
-          if-no-files-fo
+          if-no-files-found: error
