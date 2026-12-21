@@ -15,12 +15,14 @@ jobs:
         run: |
           chmod +x build.sh
           ./build.sh
-          # Listar arquivos .dylib encontrados
+
+      - name: Listar local do .dylib
+        run: |
           find . -name "*.dylib" -type f
 
       - uses: actions/upload-artifact@v4
         with:
           name: ffesp-dylib
-          # Ajuste o caminho abaixo para onde o .dylib apareceu na lista anterior
-          path: ffesp/ffesp.dylib
+          # Esse padrão encontra o .dylib em qualquer pasta do repositório
+          path: '**/ffesp.dylib'
           if-no-files-found: error
