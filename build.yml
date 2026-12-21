@@ -1,0 +1,24 @@
+# language: YAML, file: build.yml, target: GitHub Actions (macos runner, arm64 iphoneos SDK)
+# Push the ffesp/ folder to a repo, add this as .github/workflows/build.yml,
+# download ffesp.dylib from the Actions artifact — build from Windows, no Mac needed.
+name: build-ffesp
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14          # arm64 runner, Xcode preinstalled
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ffesp.dylib
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffesp-dylib
+          path: ffesp.dylib
+          if-no-files-found: error
