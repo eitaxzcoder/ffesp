@@ -122,14 +122,14 @@ static inline bool player_dead(void *p) { return *((uint8_t*)p + 0x44) != 0; }
 // game call wrappers
 // ---------------------------------------------------------------------------
 static void *G_local_player() {
-    return ((fn_s1)base_add(rva::GetLocalPlayerOrObServer))(0);
+    return ((fn_s1)base_add(rva::GetLocalPlayerOrObServer))(0, 0);
 }
 static bool G_is_same_team(void *a, void *b) {
     return ((fn_s2)base_add(rva::IsSameTeam))(0, a, b) != 0;
 }
 static int G_cur_hp(void *p)  { return ((fn_int)base_add(rva::get_CurHP))(p); }
 static int G_max_hp(void *p)  { return ((fn_int)base_add(rva::get_MaxHP))(p); }
-static void *G_camera()       { return ((fn_s1)base_add(rva::Camera_get_main))(0); }
+static void *G_camera()       { return ((fn_s1)base_add(rva::Camera_get_main))(0, 0); }
 static Vector3 G_w2s(void *cam, Vector3 w) { return ((fn_w2s)base_add(rva::Camera_WorldToScreenPoint))(cam, w); }
 static int G_screen_w()       { return ((fn_int)base_add(rva::Screen_get_width))(0); }
 static int G_screen_h()       { return ((fn_int)base_add(rva::Screen_get_height))(0); }
